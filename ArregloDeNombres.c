@@ -8,6 +8,21 @@ void MostrarPersonas(char** nombres[5]){
     }
 }
 
+int BuscarNombre(char* palabra, char** nombres){
+    int encontrado = 0;
+    for(int i = 0; i < 5; i++){
+        if(strstr(nombres[i], palabra) != NULL){
+           puts(nombres[i]);
+           encontrado = 1;
+           return(i); 
+        } 
+    }
+    if(!encontrado){
+        printf("no encontrado");
+        return(-1);
+    }
+}
+
 int main()
 {
     // El programa deberá pedir al usuario que ingrese 5 nombres de personas.
@@ -26,6 +41,7 @@ int main()
     }
 
     MostrarPersonas(nombres);
+    int encontrado = BuscarNombre("abc", nombres);
 
     for(int i = 0; i < cantPersonas; i++){
         free(nombres[i]);
