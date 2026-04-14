@@ -8,6 +8,14 @@ void MostrarPersonas(char** nombres[5]){
     }
 }
 
+void BuscarNombre(int posicion, char** nombres[5]){
+    if(posicion > 4){
+        printf("No se encontro el valor buscado");
+    } else {
+        puts(nombres[posicion]);
+    }
+}
+
 int main()
 {
     // El programa deberá pedir al usuario que ingrese 5 nombres de personas.
