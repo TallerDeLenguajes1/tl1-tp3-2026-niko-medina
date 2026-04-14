@@ -8,6 +8,14 @@ void MostrarPersonas(char** nombres[5]){
     }
 }
 
+void BuscarNombrePorId(int posicion, char** nombres[5]){
+    if(posicion > 4){
+        printf("No se encontro el valor buscado");
+    } else {
+        puts(nombres[posicion]);
+    }
+}
+
 int BuscarNombre(char* palabra, char** nombres){
     int encontrado = 0;
     for(int i = 0; i < 5; i++){
