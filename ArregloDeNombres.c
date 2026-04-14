@@ -2,6 +2,12 @@
 #include <string.h>
 #include <stdlib.h>
 
+void MostrarPersonas(char** nombres[5]){
+    for(int i = 0; i < 5; i++){
+        puts(nombres[i]);
+    }
+}
+
 int main()
 {
     // El programa deberá pedir al usuario que ingrese 5 nombres de personas.
@@ -12,15 +18,16 @@ int main()
     char *nombres[5];
 
     for(int i = 0; i < cantPersonas; i++){
-        printf("Nombre:");
+        printf("Ingrese un nombre:");
         gets(Buff);
         numLetras = strlen(Buff);
         nombres[i] = malloc(numLetras * sizeof(char));
         strcpy(nombres[i], Buff);    
     }
 
+    MostrarPersonas(nombres);
+
     for(int i = 0; i < cantPersonas; i++){
-        puts(nombres[i]);
         free(nombres[i]);
     }
 
