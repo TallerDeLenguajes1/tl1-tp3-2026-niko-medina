@@ -2,13 +2,13 @@
 #include <string.h>
 #include <stdlib.h>
 
-void MostrarPersonas(char** nombres[5]){
+void MostrarPersonas(char** nombres){
     for(int i = 0; i < 5; i++){
         puts(nombres[i]);
     }
 }
 
-void BuscarNombrePorId(int posicion, char** nombres[5]){
+void BuscarNombrePorId(int posicion, char** nombres){
     if(posicion > 4){
         printf("No se encontro el valor buscado");
     } else {
@@ -41,7 +41,7 @@ int main()
     char *nombres[5];
 
     for(int i = 0; i < cantPersonas; i++){
-        printf("Ingrese un nombre:");
+        printf("\nIngrese un nombre el nombre %d:", i);
         gets(Buff);
         numLetras = strlen(Buff);
         nombres[i] = malloc(numLetras * sizeof(char));
