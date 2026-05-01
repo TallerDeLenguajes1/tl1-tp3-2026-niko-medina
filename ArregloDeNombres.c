@@ -2,8 +2,8 @@
 #include <string.h>
 #include <stdlib.h>
 
-void MostrarPersonas(char** nombres){
-    for(int i = 0; i < 5; i++){
+void MostrarPersonas(char ** nombres, int cant){
+    for(int i = 0; i < cant; i++){
         puts(nombres[i]);
     }
 }
@@ -32,20 +32,26 @@ int BuscarNombre(char* palabra, char** nombres){
 int main()
 {
     char* Buff;
-    Buff = (char *) malloc(50 * sizeof(char));
+    Buff = (char *) malloc(100 * sizeof(char));
     int numLetras;
-    int cantPersonas = 5;
-    char *nombres[5];
-    
+    int cantPersonas;
+    char **nombres;
+
+    printf("Ingrese la cantidad de personas:");
+    scanf("%d", &cantPersonas);
+    getchar();
+
+    nombres = malloc(cantPersonas * sizeof(char*));
     for(int i = 0; i < cantPersonas; i++){
         printf("\nIngrese el nombre %d:", i);
-        gets(Buff);
-        numLetras = strlen(Buff);
+        fgets(Buff, 100, stdin);
+        Buff[strcspn(Buff, "\n")] = 0;
+        numLetras = strlen(Buff) + 1;
         nombres[i] = malloc(numLetras * sizeof(char));
         strcpy(nombres[i], Buff);    
     } 
     
-    MostrarPersonas(nombres);   
+    MostrarPersonas(nombres, cantPersonas);   
 
     int opcion;
     int id;
@@ -64,15 +70,13 @@ int main()
         case 1:
             printf("1. Buscar por ID\n");
             printf("Ingrese un ID:\n");
-            fflush(stdin);
             scanf("%d", &id);
             BuscarNombrePorId(id, nombres); 
             break;
         case 2: 
             printf("2. Buscar por nombre\n");
             printf("Ingrese un nombre:");
-            fflush(stdin);
-            gets(palabra);
+            fgets(palabra, 20, stdin);
             int id = BuscarNombre(palabra, nombres);
             if(id == -1){
                 printf("No se encontro ninguna coincidencia\n");
