@@ -89,15 +89,24 @@ void crearProductos(Cliente * nuevo, int * id_prod){
 }
 
 void mostrarProductos(Producto * prod, int cant){
-    printf("Cantidad | Precio Unitario | ID\n");
+    float total = 0;
+    printf("ID |Precio Unitario|Cantidad|Costo  |Tipo de Producto\n");
     for(int i = 0; i < cant; i++){
-        printf("%d| %.2f| %d| %s\n",
-            prod[i].Cantidad,
-            prod[i].PrecioUnitario,
+        float costo = calcularCosto(&prod[i]);
+        total += costo;
+        printf("%d|$%.2f         |%d       |$%.2f|%s\n",
             prod[i].ProductoID,
-            prod[i].TipoProducto
+            prod[i].PrecioUnitario,
+            prod[i].Cantidad,
+            costo,
+            prod[i].TipoProducto  
         );
     }
+    printf("Costo total: $%.2f\n", total);
+}
+
+float calcularCosto(Producto* producto){
+    return(producto->Cantidad * producto->PrecioUnitario);
 }
 
 void liberarMemoria(Cliente * listaClientes, int cant_clientes){
@@ -110,3 +119,4 @@ void liberarMemoria(Cliente * listaClientes, int cant_clientes){
     }
     free(listaClientes);
 }
+
